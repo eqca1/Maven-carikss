@@ -1,6 +1,7 @@
 package operations;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
@@ -16,7 +17,7 @@ import javafx.scene.control.TableView;
 
 public class SelectOperation {
 	public static List<String> populateTable(Connection con, 
-	String tableName, TableView<ObservableList<String>> table, String FilterColumn, String filterValue, String sortColumn, boolean desc, Integer limit)
+	String tableName, TableView<ObservableList<String>> table, String filterColumn, String filterValue, String sortColumn, boolean desc, Integer limit)
 			throws SQLException {
 	
 		List<String> columnNames = new ArrayList<>();
@@ -26,6 +27,26 @@ public class SelectOperation {
 		= FXCollections.observableArrayList();
 		
 		String sql = "SELECT * FROM "+ tableName;
+		boolean hasFilter = filterColumn != null && !filterValue.isBlank();
+		if(hasFilter) {
+			sql += " WHERE LOCATE(?, CAST(" + quote(filterColumn) + " AS CHAR)) > 0";
+		}
+		if(sortColumn != null) {
+			sql += " ORDER BY " + quote(sortColumn) + (desc ? "DESC" : "ASC");
+		}
+		if(limit != null) {
+			sql += " LIMIT ?";
+		}
+		try(PreparedStatement ps = con.prepareStatement(sql)){
+			int parameter = 1;
+			
+			if(hasFilter) {
+				ps.setString(parameter++, filterValue);
+			}
+			if(limit != null) {
+				ps.setInt(parameter, limit);
+			}
+		
 		try (Statement st = con.createStatement(); 
 				ResultSet rs = st.executeQuery(sql)) {
 			ResultSetMetaData meta = rs.getMetaData();
@@ -54,6 +75,11 @@ public class SelectOperation {
 			}
 			table.setItems(data);
 		}
+	}
 		return columnNames;
+	}
+
+	private static String quote(String str) {
+		return "`" + str.replace("`", "``") + "`";
 	}
 }
