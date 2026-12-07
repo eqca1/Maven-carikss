@@ -41,7 +41,7 @@ public class SakilaApp extends Application {
 	private final TextField filterText = new TextField();
 	private final ComboBox<String> sortColumn = new ComboBox<>();
 	private final ComboBox<String> sortDirection = new ComboBox<>();
-	private final TextField limitField = new TextField("100");
+	private final TextField limitField = new TextField();
 
 
 	
@@ -110,7 +110,7 @@ public class SakilaApp extends Application {
 				new HBox(10, btnInsert, btnUpdate, btnDelete);
 		
 		VBox root = new VBox(10, topBox, table, bottomBox); 
-		stage.setScene(new Scene(root, 900, 600));
+		stage.setScene(new Scene(root, 1200, 600));
 		stage.setTitle("Sakila app!~");
 		//stage.getIcons().add(
 		//new Image(getClass().getResourceAsStream("/icon.png")));
