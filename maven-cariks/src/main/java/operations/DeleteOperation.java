@@ -14,14 +14,4 @@ public class DeleteOperation {
 			return ps.executeUpdate();
 		}
 	}
-	
-
-	public static int deleteCountryLanguage(Connection con, String countryCode, String language) throws SQLException {
-		String sql = "DELETE FROM countrylanguage WHERE CountryCode = ? AND Language = ?";
-		try(PreparedStatement ps = con.prepareStatement(sql)){
-			ps.setString(1, countryCode);
-			ps.setString(2, language);
-			return ps.executeUpdate();
-		}
-	}
 }

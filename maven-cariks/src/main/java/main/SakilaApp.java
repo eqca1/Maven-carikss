@@ -300,6 +300,12 @@ public class SakilaApp extends Application {
 		
 		try {
 			int deleted = DeleteOperation.deleteRecord(con, tableName, key, id);
+			if(deleted == 0) {
+				showAlert("Informācija", "Ieraksts vairs nav atrodams.");
+			}
+			loadData();
+		} catch (java.sql.SQLException ex) {
+			showAlert("Dzēšanas kļūda", ex.getMessage());
 		}
 	}
 
