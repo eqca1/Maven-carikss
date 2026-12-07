@@ -117,6 +117,8 @@ public class SakilaApp extends Application {
 		new Image(getClass().getResourceAsStream("/icon.png")));
 		stage.show();
 		loadData();
+		
+		
 	}
 	
 	private void loadData() {
@@ -124,13 +126,36 @@ public class SakilaApp extends Application {
 		if(selectedTable == null || 
 				selectedTable.startsWith("---"))
 			return;
+		Integer limit = null;
+		String text = limitField.getText().strip();
+		
+		if(!text.isEmpty()) {
+			try {
+				limit = Integer.parseInt(text);
+				if(limit <= 0) {
+					throw new NumberFormatException();
+				}
+			}catch (NumberFormatException ex) {
+				showAlert("Ievades kļūda", "Izvēleties filtra kolonnu.");
+			}
+		}
+		String filter = filterText.getText().strip();
+		if(!filter.isEmpty() && filterColumn.getValue() == null) {
+			showAlert("Ievades kļūda", "Izvēleties filtra kolonnu.");
+			return;
+		}
 		
 		try {
-			currentColumns = 
-			SelectOperation.populateTable(
-					con, selectedTable, table);
-		} catch(Exception e) {
-			showAlert("Kļūda atlasot datus", e.getMessage());
+			List<String> columns = SelectOperation.populateTable(
+					con, tableName, table, filterColumn.getValue(), 
+					filter, sortColumn.getValue(), "DESC".equals(sortDirection.getValue()), limit);
+			if(!columns.equals(currentColumns)) {
+				currentColumns = columns;
+				filterColumn.getItems().setAll(columns);
+				sortColumn.getItems().setAll(columns);
+			}
+		} catch (java.sql.SQLException ex) {
+			showAlert("Kļūda atlasot datus!", ex.getMessage());
 		}
 	}
 	
