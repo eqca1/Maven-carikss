@@ -116,7 +116,7 @@ public class SakilaApp extends Application {
 		stage.setScene(new Scene(root, 1200, 600));
 		stage.setTitle("Sakila app!~");
 		stage.getIcons().add(
-		new Image(getClass().getResourceAsStream("/icon.png")));
+		new Image(getClass().getResourceAsStream("/logo.png")));
 		stage.show();
 		
 		tableSelector.getSelectionModel().selectFirst();
@@ -308,6 +308,7 @@ public class SakilaApp extends Application {
 				table.getSelectionModel().getSelectedItem();
 		if(row == null) {
 			showAlert("Informācija", "Vispirms izvēleties ierakstu!~");
+			return;
 		}
 		String key = switch(tableName) {
 		case "actor" -> "actor_id";
