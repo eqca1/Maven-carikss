@@ -165,19 +165,17 @@ public class SakilaApp extends Application {
 		List<TextField> textFields = new ArrayList<>();
 		
 		for(int i=0; i<formColumns.size(); i++) {
-			String colName = currentColumns.get(i);
+			String col = formColumns.get(i);
 			
-			if(!isUpdate && colName.equalsIgnoreCase("id")) {
-				continue;
+			TextField field = new TextField();
+			if(isUpdate) {
+				field.setText(activeRow.get(currentColumns.indexOf(col)));
+				field.setEditable(i != 0);
 			}
 			
-			activeColumns.add(colName);
-			grid.add(new Label(colName + ": "), 0, gridRow);
-			TextField tf = new TextField();
-
-			textFields.add(tf);
-			grid.add(tf, 1, gridRow);
-			gridRow++;
+			activeColumns.add(col);
+			textFields.add(field);
+			grid.addRow(i, new Label(col), field);
 		}
 		
 		dialog.getDialogPane().setContent(grid);
