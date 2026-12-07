@@ -4,7 +4,7 @@ import java.sql.Connection;
 import java.util.ArrayList;
 import java.util.List;
 
-import atlantafx.base.theme.Dracula;
+import atlantafx.base.theme.NordDark;
 import db.DatabaseConnection;
 import javafx.application.Application;
 import javafx.collections.ObservableList;
@@ -54,9 +54,9 @@ public class SakilaApp extends Application {
 	@Override
 	public void start(Stage stage) {
 		Application.setUserAgentStylesheet(
-				new Dracula().getUserAgentStylesheet());
+				new NordDark().getUserAgentStylesheet());
 		
-		/* PrimerDark(), NordDark()*/
+		/* PrimerDark(), Dracula()*/
 		try {
 			con = DatabaseConnection.getConnection();
 			
