@@ -27,7 +27,6 @@ import operations.DeleteOperation;
 import operations.InsertOperation;
 import operations.SelectOperation;
 import operations.UpdateOperation;
-import operations.ViewManager;
 
 public class SakilaApp extends Application {
 	private Connection con;
@@ -38,7 +37,6 @@ public class SakilaApp extends Application {
 	= new ComboBox<>();
 	
 	private List<String> currentColumns = new ArrayList<>();
-	private List<String> databaseView = new ArrayList<>();
 	
 	private Button btnSelect = new Button("Atlasīt (SELECT)");
 	private Button btnInsert = new Button("Pievienot (INSERT)");
@@ -54,7 +52,6 @@ public class SakilaApp extends Application {
 		/* PrimerDark(), NordDark()*/
 		try {
 			con = DatabaseConnection.getConnection();
-			databaseView = ViewManager.getDatabaseViews(con);
 			
 		} catch (Exception e) {
 			showAlert("Savienojuma kļūda: ", e.getMessage());
@@ -63,20 +60,12 @@ public class SakilaApp extends Application {
 		
 		tableSelector.getItems().add("--- Tabulas ---");
 		
-		tableSelector.getItems().addAll("city");
-		tableSelector.getItems().addAll("country");
-		tableSelector.getItems().addAll("countrylanguage");
+		tableSelector.getItems().addAll("actor");
+		tableSelector.getItems().addAll("category");
+		tableSelector.getItems().addAll("film_text");
+		tableSelector.getItems().addAll("payment");
 
-		
-		if(databaseView.isEmpty()) {
-			tableSelector.getItems().add(
-					"--- NAV ATRASTS NEVIENS SKATS --");
-			showAlert("Informācija", 
-					"~Datu bāzē pagaidām nav neviens skats");
-		} else {
-			tableSelector.getItems().add("--- SKATI ---");
-			tableSelector.getItems().addAll(databaseView);
-		}
+
 		
 		btnSelect.setOnAction(e -> loadData());
 		btnInsert.setOnAction(e -> showInsertUpdateDialog(false));
@@ -94,7 +83,7 @@ public class SakilaApp extends Application {
 		});
 		
 		tableSelector.getSelectionModel().select(1);
-		HBox topBox = new HBox(10, new Label("Tabula/Skats:"), 
+		HBox topBox = new HBox(10, new Label("Tabula:"), 
 				tableSelector, btnSelect);
 		
 		topBox.setPadding(new Insets(10));
@@ -104,7 +93,7 @@ public class SakilaApp extends Application {
 		
 		VBox root = new VBox(10, topBox, table, bottomBox); 
 		stage.setScene(new Scene(root, 900, 600));
-		stage.setTitle("Worlddb app!");
+		stage.setTitle("Sakila app!~");
 		stage.getIcons().add(
 		new Image(getClass().getResourceAsStream("/icon.png")));
 		stage.show();
@@ -139,12 +128,7 @@ public class SakilaApp extends Application {
 		if(tableName == null || tableName.startsWith("---"))
 			return;
 		
-		if(databaseView.contains(tableName)) {
-			showAlert("Uzmanību!", 
-			"~Izvēlētais objekts ir skats! "
-			+ "Datus tajā mainīt un ievietot nevar!");
-			return;
-		}
+
 		ObservableList<String> activeRow = isUpdate ? table.getSelectionModel().getSelectedItem() :  null;
 		loadData();
 		Alert dialog = new Alert(Alert.AlertType.INFORMATION);
@@ -180,15 +164,7 @@ public class SakilaApp extends Application {
 			activeColumns.add(colName);
 			grid.add(new Label(colName + ": "), 0, gridRow);
 			TextField tf = new TextField();
-			if(isUpdate && i == 0) {
-				tf.setPromptText("Ievadi esošu ID/ Valsts kodu");
-			}
-			if(isUpdate && activeRow != null) {
-				tf.setText(activeRow.get(i));
-				if((tableName.equalsIgnoreCase("countrylanguage") && i == 1) || i == 0) {
-					tf.setEditable(false);
-				}
-			}
+
 			textFields.add(tf);
 			grid.add(tf, 1, gridRow);
 			gridRow++;
@@ -243,10 +219,7 @@ public class SakilaApp extends Application {
 		if(tableName == null || tableName.startsWith("---"))
 			return;
 		
-		if(databaseView.contains(tableName)) {
-			showAlert("Uzmanību!", "~No skata dzēst nedrīkst!");
-			return;
-		}
+
 		
 		ObservableList<String> activeRow = 
 				table.getSelectionModel().getSelectedItem();
