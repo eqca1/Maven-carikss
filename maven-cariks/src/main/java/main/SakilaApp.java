@@ -37,6 +37,13 @@ public class SakilaApp extends Application {
 	= new ComboBox<>();
 	
 	private List<String> currentColumns = new ArrayList<>();
+	private final ComboBox<String> filterColumn = new ComboBox<>();
+	private final TextField filterText = new TextField();
+	private final ComboBox<String> sortColumn = new ComboBox<>();
+	private final ComboBox<String> sortDirection = new ComboBox<>();
+	private final TextField limitField = new TextField("100");
+
+
 	
 	private Button btnSelect = new Button("Atlasīt (SELECT)");
 	private Button btnInsert = new Button("Pievienot (INSERT)");
@@ -83,9 +90,21 @@ public class SakilaApp extends Application {
 		});
 		
 		tableSelector.getSelectionModel().selectFirst();
-		HBox topBox = new HBox(10, new Label("Tabula:"), 
-				tableSelector, btnSelect);
 		
+		filterColumn.setPromptText("Kolonna");
+		filterText.setPromptText("Satur");
+		sortColumn.setPromptText("Kolonna");
+		sortDirection.getItems().setAll("ASC", "DESC");
+		sortDirection.setValue("ASC");
+		limitField.setPrefColumnCount(5);
+		limitField.setPromptText("Bez limita");
+		
+		HBox topBox = new HBox(8, 
+				new Label("Tabula"), tableSelector, 
+				new Label("Filtrs"), filterColumn, filterText,
+				new Label("Kārtot"), sortColumn, sortDirection,
+				new Label("Limits"), limitField, btnSelect);
+
 		topBox.setPadding(new Insets(10));
 		
 		HBox bottomBox = 
