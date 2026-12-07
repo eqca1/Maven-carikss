@@ -16,8 +16,9 @@ import javafx.scene.control.TableView;
 
 public class SelectOperation {
 	public static List<String> populateTable(Connection con, 
-	String tableName, TableView<ObservableList<String>> table)
+	String tableName, TableView<ObservableList<String>> table, String FilterColumn, String filterValue, String sortColumn, boolean desc, Integer limit)
 			throws SQLException {
+	
 		List<String> columnNames = new ArrayList<>();
 		table.getColumns().clear();
 		table.getItems().clear();

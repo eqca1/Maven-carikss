@@ -192,7 +192,7 @@ public class SakilaApp extends Application {
 					boolean optional = col.equals("description");
 					
 					if(value.isEmpty() && !optional) {
-						showAlert("Ievades kļūda", "Lauk " + col + " ir obligāts!");
+						showAlert("Ievades kļūda", "Lauks " + col + " ir obligāts!");
 						event.consume();
 						return;
 					}
