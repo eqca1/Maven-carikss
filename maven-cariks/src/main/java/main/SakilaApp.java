@@ -186,14 +186,21 @@ public class SakilaApp extends Application {
 				List<String> values = new ArrayList<>();
 				
 				for(int i=0; i<textFields.size(); i++) {
-					String colName = activeColumns.get(i);
+					String col = activeColumns.get(i);
 					String rawValue = textFields.get(i).getText();
-					values.add(rawValue);
+					String value = rawValue.strip();
+					boolean optional = col.equals("description");
+					
+					if(value.isEmpty() && !optional) {
+						showAlert("Ievades kļūda", "Lauk " + col + " ir obligāts!");
+						event.consume();
+						return;
+					}
 				}
 				
 				if(isUpdate) {
 					int rowAffected = UpdateOperation.updateRecord(
-							con, tableName, currentColumns, values);
+							con, tableName, activeColumns, values);
 					
 					if(rowAffected > 0 ) {
 						showAlert("Veiksmīgi", 
