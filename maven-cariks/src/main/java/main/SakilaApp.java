@@ -125,15 +125,26 @@ public class SakilaApp extends Application {
 	
 	private void showInsertUpdateDialog(boolean isUpdate) {
 		String tableName = tableSelector.getValue();
-		if(tableName == null || tableName.startsWith("---"))
+		if(tableName == null)
 			return;
 		
 
 		ObservableList<String> activeRow = isUpdate ? table.getSelectionModel().getSelectedItem() :  null;
-		loadData();
 		Alert dialog = new Alert(Alert.AlertType.INFORMATION);
 		dialog.setTitle(
 		isUpdate ? "UPDATE " + tableName : "INSERT " +tableName);
+		
+		if(isUpdate && activeRow == null) {
+			showAlert("Informācija", "Vispirms izvēleties ierakstu.");
+		}
+		List<String> formColumns = 
+				switch(tableName) {
+				case "actor" -> isUpdate ? List.of("actor_id", "first_name", "last_name") : List.of("first_name", "last_name");
+				case "category" -> isUpdate ? List.of("category_id", "name") : List.of("name");
+				case "film_text" -> List.of("film_id", "title", "description");
+				case "payment" -> isUpdate ? List.of("payment_id", "amount", "payment_date") : List.of("customer_id", "staff_id", "rental_id", "amount", "payment_date");
+				default -> List.of();
+				};
 		
 		dialog.getButtonTypes().setAll(
 				ButtonType.OK, ButtonType.CANCEL);
@@ -153,8 +164,7 @@ public class SakilaApp extends Application {
 		List<String> activeColumns = new ArrayList<>();
 		List<TextField> textFields = new ArrayList<>();
 		
-		int gridRow = 0;
-		for(int i=0; i<currentColumns.size(); i++) {
+		for(int i=0; i<formColumns.size(); i++) {
 			String colName = currentColumns.get(i);
 			
 			if(!isUpdate && colName.equalsIgnoreCase("id")) {
@@ -223,7 +233,6 @@ public class SakilaApp extends Application {
 		
 		ObservableList<String> activeRow = 
 				table.getSelectionModel().getSelectedItem();
-		loadData();
 		Alert dialog = new Alert(Alert.AlertType.ERROR);
 		dialog.setTitle("DELETE FROM " + tableName);
 		
