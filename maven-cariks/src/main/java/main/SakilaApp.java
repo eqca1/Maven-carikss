@@ -82,7 +82,7 @@ public class SakilaApp extends Application {
 			btnDelete.setDisable(isSeperator);
 		});
 		
-		tableSelector.getSelectionModel().select(1);
+		tableSelector.getSelectionModel().selectFirst();
 		HBox topBox = new HBox(10, new Label("Tabula:"), 
 				tableSelector, btnSelect);
 		
