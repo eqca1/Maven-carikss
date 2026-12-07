@@ -62,7 +62,7 @@ public class SakilaApp extends Application {
 		
 		tableSelector.getItems().addAll("actor");
 		tableSelector.getItems().addAll("category");
-		tableSelector.getItems().addAll("film_text");
+		tableSelector.getItems().addAll("film_text");q
 		tableSelector.getItems().addAll("payment");
 
 
