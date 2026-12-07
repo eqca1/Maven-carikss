@@ -1,6 +1,9 @@
 package main;
 
 import java.sql.Connection;
+import java.sql.Timestamp;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -240,6 +243,27 @@ public class SakilaApp extends Application {
 						showAlert("Ievades kļūda", "Lauks " + col + " ir obligāts!");
 						event.consume();
 						return;
+					}
+					if(col.equals("amount")) {
+						value.replace(',', '.');
+						try {
+							double amount = Double.parseDouble(value);
+							if(amount < 0 || amount > 999.99) throw new NumberFormatException();
+						} catch(NumberFormatException e) {
+							showAlert("Ievades kļūda", "Summai jābūt no 0 līdz 999.99 !~");
+							event.consume();
+							return;
+						}
+					}
+					if(col.equals("payment_date")) {
+						try {
+							LocalDateTime date = LocalDateTime.parse(value.replace(' ', 'T'));
+							value = Timestamp.valueOf(date).toString();
+						}catch(DateTimeParseException e) {
+							showAlert("Ievades kļūda", "Ievadiet derīgu datumu formātu (YYYY-MM-DD HH:MM:SS");
+							event.consume();
+							return;
+						}
 					}
 					values.add(value.isEmpty() ? null : value);
 				}
