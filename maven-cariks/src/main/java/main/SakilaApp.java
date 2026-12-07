@@ -18,7 +18,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.image.Image;
+//import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -65,12 +65,7 @@ public class SakilaApp extends Application {
 			return;
 		}
 		
-		tableSelector.getItems().add("--- Tabulas ---");
-		
-		tableSelector.getItems().addAll("actor");
-		tableSelector.getItems().addAll("category");
-		tableSelector.getItems().addAll("film_text");
-		tableSelector.getItems().addAll("payment");
+		tableSelector.getItems().setAll("actor", "category", "film_text", "payment");
 
 
 		
@@ -79,17 +74,21 @@ public class SakilaApp extends Application {
 		btnUpdate.setOnAction(e -> showInsertUpdateDialog(true));
 		btnDelete.setOnAction(e -> performDelete());
 		
-		tableSelector.getSelectionModel().selectedItemProperty()
-		.addListener((obs, oldVal, newVal) -> {
-			boolean isSeperator = 
-					(newVal == null || newVal.startsWith("---"));
-			btnSelect.setDisable(isSeperator);
-			btnInsert.setDisable(isSeperator);
-			btnUpdate.setDisable(isSeperator);
-			btnDelete.setDisable(isSeperator);
+		tableSelector.valueProperty().addListener((obs, oldTable, newTable) -> {
+			table.getSelectionModel().clearSelection();
+			table.getItems().clear();
+			table.getColumns().clear();
+			currentColumns = List.of();
+			
+			filterColumn.setValue(null);
+			filterColumn.getItems().clear();
+			filterText.clear();
+			
+			sortColumn.setValue(null);
+			sortColumn.getItems().clear();
+			
+			loadData();
 		});
-		
-		tableSelector.getSelectionModel().selectFirst();
 		
 		filterColumn.setPromptText("Kolonna");
 		filterText.setPromptText("Satur");
@@ -113,8 +112,8 @@ public class SakilaApp extends Application {
 		VBox root = new VBox(10, topBox, table, bottomBox); 
 		stage.setScene(new Scene(root, 900, 600));
 		stage.setTitle("Sakila app!~");
-		stage.getIcons().add(
-		new Image(getClass().getResourceAsStream("/icon.png")));
+		//stage.getIcons().add(
+		//new Image(getClass().getResourceAsStream("/icon.png")));
 		stage.show();
 		loadData();
 		
