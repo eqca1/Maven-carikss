@@ -32,7 +32,7 @@ public class SelectOperation {
 			sql += " WHERE LOCATE(?, CAST(" + quote(filterColumn) + " AS CHAR)) > 0";
 		}
 		if(sortColumn != null) {
-			sql += " ORDER BY " + quote(sortColumn) + (desc ? "DESC" : "ASC");
+			sql += " ORDER BY " + quote(sortColumn) + (desc ? " DESC" : " ASC");
 		}
 		if(limit != null) {
 			sql += " LIMIT ?";
@@ -47,8 +47,7 @@ public class SelectOperation {
 				ps.setInt(parameter, limit);
 			}
 		
-		try (Statement st = con.createStatement(); 
-				ResultSet rs = st.executeQuery(sql)) {
+		try (ResultSet rs = ps.executeQuery()){
 			ResultSetMetaData meta = rs.getMetaData();
 			int colCount = meta.getColumnCount();
 			

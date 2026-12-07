@@ -115,7 +115,8 @@ public class SakilaApp extends Application {
 		//stage.getIcons().add(
 		//new Image(getClass().getResourceAsStream("/icon.png")));
 		stage.show();
-		loadData();
+		
+		tableSelector.getSelectionModel().selectFirst();
 		
 		
 	}
@@ -136,6 +137,7 @@ public class SakilaApp extends Application {
 				}
 			}catch (NumberFormatException ex) {
 				showAlert("Ievades kļūda", "Izvēleties filtra kolonnu.");
+				return;
 			}
 		}
 		String filter = filterText.getText().strip();
@@ -146,7 +148,7 @@ public class SakilaApp extends Application {
 		
 		try {
 			List<String> columns = SelectOperation.populateTable(
-					con, tableName, table, filterColumn.getValue(), 
+					con, selectedTable, table, filterColumn.getValue(), 
 					filter, sortColumn.getValue(), "DESC".equals(sortDirection.getValue()), limit);
 			if(!columns.equals(currentColumns)) {
 				currentColumns = columns;
@@ -179,6 +181,7 @@ public class SakilaApp extends Application {
 		
 		if(isUpdate && activeRow == null) {
 			showAlert("Informācija", "Vispirms izvēleties ierakstu.");
+			return;
 		}
 		List<String> formColumns = 
 				switch(tableName) {
@@ -230,9 +233,8 @@ public class SakilaApp extends Application {
 				
 				for(int i=0; i<textFields.size(); i++) {
 					String col = activeColumns.get(i);
-					String rawValue = textFields.get(i).getText();
-					String value = rawValue.strip();
-					boolean optional = col.equals("description");
+					String value = textFields.get(i).getText().strip();
+					boolean optional = col.equals("description") || col.equals("rental_id");
 					
 					if(value.isEmpty() && !optional) {
 						showAlert("Ievades kļūda", "Lauks " + col + " ir obligāts!");
