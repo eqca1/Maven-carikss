@@ -241,6 +241,7 @@ public class SakilaApp extends Application {
 						event.consume();
 						return;
 					}
+					values.add(value.isEmpty() ? null : value);
 				}
 				
 				if(isUpdate) {
@@ -279,90 +280,27 @@ public class SakilaApp extends Application {
 		if(tableName == null || tableName.startsWith("---"))
 			return;
 		
-
-		
-		ObservableList<String> activeRow = 
+		ObservableList<String> row = 
 				table.getSelectionModel().getSelectedItem();
-		Alert dialog = new Alert(Alert.AlertType.ERROR);
-		dialog.setTitle("DELETE FROM " + tableName);
+		String key = switch(tableName) {
+		case "actor" -> "actor_id";
+		case "category" -> "category_id";
+		case "film_text" -> "film_id";
+		case "payment" -> "payment_id";
+		default -> throw new IllegalArgumentException();
+		};
+		String id = row.get(currentColumns.indexOf(key));
 		
-		dialog.getButtonTypes().setAll(ButtonType.OK, ButtonType.CANCEL);
-		
-		String pkColumn = 
-		currentColumns.isEmpty() ? "ID" : currentColumns.get(0);
-		dialog.setHeaderText("Ievadi atslēgas vērtību(-as), lai dzēstu:");
-		
-		GridPane grid = new GridPane();
-		grid.setHgap(10);
-		grid.setVgap(10);
-		grid.setPadding(new Insets(20));
-		List<String> pkColumns = new ArrayList<>();
-		List<TextField> textFields = new ArrayList<>();
-		
-		boolean isCompositeKey = 
-				tableName.equalsIgnoreCase("countrylanguage") 
-				&& currentColumns.size() >= 2;
-		pkColumns.add(
-				currentColumns.isEmpty() ? "ID" : currentColumns.get(0));
-		if(isCompositeKey)
-			pkColumns.add(currentColumns.get(1));
-		
-		for(int i=0; i<pkColumns.size(); i++) {
-			String colName = pkColumns.get(i);
-			grid.add(new Label(colName+": "), 0, i);
-			TextField tf = new TextField();
-			if(activeRow != null)
-				tf.setText(activeRow.get(i));
-			textFields.add(tf);
-			grid.add(tf, 1, i);
+		Alert conf = new Alert(Alert.AlertType.CONFIRMATION,
+				"Dzēst ierakstu ar " + key + " = " + id + "?~",
+				ButtonType.OK, ButtonType.CANCEL);
+		if(conf.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) {
+			return;
 		}
 		
-		dialog.getDialogPane().setContent(grid);
-		Button okButton = 
-		(Button)dialog.getDialogPane().lookupButton(ButtonType.OK);
-		okButton.addEventFilter(ActionEvent.ACTION, event -> {
-			try {
-				List<String> validPkValues = new ArrayList<>();
-				for(int i=0; i<pkColumns.size(); i++) {
-					String columnName = pkColumns.get(i);
-					String rawValue = textFields.get(i).getText();
-					if(rawValue.trim().isEmpty())
-						throw new IllegalArgumentException(
-						"~Atslēgas lauks nedrīkst būt tukšs!");
-					validPkValues.add(rawValue.trim());		
-				}
-				
-				int rowsAffected;
-				
-				if(isCompositeKey) {
-					rowsAffected = DeleteOperation.deleteCountryLanguage(
-					con, validPkValues.get(0), validPkValues.get(1));
-				} else {
-					rowsAffected = DeleteOperation.deleteRecord(
-					con, tableName, pkColumns.get(0), validPkValues.get(0));
-				}
-				
-				if(rowsAffected > 0) {
-					showAlert("Veiksmīgi dzēsts!", 
-							"~Ieraksti dzēsti " + rowsAffected);
-					loadData();
-					
-				} else {
-					showAlert("Dzēšana nenotika!", 
-							"~Norādītais ieraksts netika atrasts!");
-					event.consume();
-				}
-				
-			} catch (IllegalArgumentException e) {
-				showAlert("Ievades datu kļūda!", e.getMessage());
-				event.consume();
-			
-			}	catch (Exception e) {
-				showAlert("SQL kļūda! ", e.getMessage());
-				event.consume();
-			}
-		});
-		dialog.showAndWait();
+		try {
+			int deleted = DeleteOperation.deleteRecord(con, tableName, key, id);
+		}
 	}
 
 	public static void main(String[] args) {
