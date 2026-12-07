@@ -18,7 +18,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-//import javafx.scene.image.Image;
+import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -112,8 +112,8 @@ public class SakilaApp extends Application {
 		VBox root = new VBox(10, topBox, table, bottomBox); 
 		stage.setScene(new Scene(root, 1200, 600));
 		stage.setTitle("Sakila app!~");
-		//stage.getIcons().add(
-		//new Image(getClass().getResourceAsStream("/icon.png")));
+		stage.getIcons().add(
+		new Image(getClass().getResourceAsStream("/icon.png")));
 		stage.show();
 		
 		tableSelector.getSelectionModel().selectFirst();
@@ -282,6 +282,9 @@ public class SakilaApp extends Application {
 		
 		ObservableList<String> row = 
 				table.getSelectionModel().getSelectedItem();
+		if(row == null) {
+			showAlert("Informācija", "Vispirms izvēleties ierakstu!~");
+		}
 		String key = switch(tableName) {
 		case "actor" -> "actor_id";
 		case "category" -> "category_id";
