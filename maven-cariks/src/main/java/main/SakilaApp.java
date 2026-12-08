@@ -257,7 +257,7 @@ public class SakilaApp extends Application {
 					}
 					if(col.equals("payment_date")) {
 						try {
-							LocalDateTime date = LocalDateTime.parse(value.replace(' ', 'T'));
+							LocalDateTime date = new LocalDateTime.parse(value.replace(' ', 'T'));
 							value = Timestamp.valueOf(date).toString();
 						}catch(DateTimeParseException e) {
 							showAlert("Ievades kļūda", "Ievadiet derīgu datumu formātu (YYYY-MM-DD HH:MM:SS");
