@@ -126,8 +126,7 @@ public class SakilaApp extends Application {
 	
 	private void loadData() {
 		String selectedTable = tableSelector.getValue();
-		if(selectedTable == null || 
-				selectedTable.startsWith("---"))
+		if(selectedTable == null)
 			return;
 		Integer limit = null;
 		String text = limitField.getText().strip();
@@ -299,7 +298,7 @@ public class SakilaApp extends Application {
 	
 	private void performDelete() {
 		String tableName = tableSelector.getValue();
-		if(tableName == null || tableName.startsWith("---"))
+		if(tableName == null)
 			return;
 		
 		ObservableList<String> row = 
