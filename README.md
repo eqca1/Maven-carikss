@@ -6,8 +6,7 @@ Vienkārša Maven lietotne darbam ar MySQL `sakila` datubāzi
   <summary><h2>Screenshots</h2></summary>
 <div align="center">
   <h3>Galvenā izvēlne</h3>
-  <img width="1202" height="632" alt="image" src="https://github.com/user-attachments/assets/a1b52263-8c1d-48e5-a292-895e16088abf" />
-
+  <img width="1202" height="632" alt="image" src="https://github.com/user-attachments/assets/f2b3f051-8879-43e2-9c44-3eeda7219833" />
 
   <h3>SELECT piemērs</h3>
 <img width="1202" height="632" alt="image" src="https://github.com/user-attachments/assets/97fd301c-f27a-4230-82f6-d644372b0e29" />
