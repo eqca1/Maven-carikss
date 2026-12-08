@@ -246,10 +246,8 @@ public class SakilaApp extends Application {
 					}
 					if(col.equals("amount")) {
 						value.replace(',', '.');
-						try {
-							double amount = Double.parseDouble(value);
-							if(amount < 0 || amount > 999.99) throw new NumberFormatException();
-						} catch(NumberFormatException e) {
+						
+						if (!value.matches("[0-9]{1,3}(\\.[0-9]{1,2})?")) {
 							showAlert("Ievades kļūda", "Summai jābūt no 0 līdz 999.99 !~");
 							event.consume();
 							return;
@@ -257,7 +255,7 @@ public class SakilaApp extends Application {
 					}
 					if(col.equals("payment_date")) {
 						try {
-							LocalDateTime date = new LocalDateTime.parse(value.replace(' ', 'T'));
+							LocalDateTime date = LocalDateTime.parse(value.replace(' ', 'T')); 
 							value = Timestamp.valueOf(date).toString();
 						}catch(DateTimeParseException e) {
 							showAlert("Ievades kļūda", "Ievadiet derīgu datumu formātu (YYYY-MM-DD HH:MM:SS");
