@@ -305,7 +305,7 @@ public class SakilaApp extends Application {
 		ObservableList<String> row = 
 				table.getSelectionModel().getSelectedItem();
 		if(row == null) {
-			showAlert("Informācija", "Vispirms izvēleties ierakstu!~");
+			showAlert("Informācija", "Vispirms izvēleties ierakstu !~");
 			return;
 		}
 		String key = switch(tableName) {
@@ -318,7 +318,7 @@ public class SakilaApp extends Application {
 		String id = row.get(currentColumns.indexOf(key));
 		
 		Alert conf = new Alert(Alert.AlertType.CONFIRMATION,
-				"Dzēst ierakstu ar " + key + " = " + id + "?~",
+				"Dzēst ierakstu ar ID = " + id + " ?~",
 				ButtonType.OK, ButtonType.CANCEL);
 		if(conf.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) {
 			return;
@@ -326,12 +326,13 @@ public class SakilaApp extends Application {
 		
 		try {
 			int deleted = DeleteOperation.deleteRecord(con, tableName, key, id);
+			showAlert("Informācija", "Ieraksts tika dzēsts !~");
 			if(deleted == 0) {
-				showAlert("Informācija", "Ieraksts vairs nav atrodams.");
+				showAlert("Informācija", "Ieraksts vairs nav atrodams !~");
 			}
 			loadData();
-		} catch (java.sql.SQLException ex) {
-			showAlert("Dzēšanas kļūda", ex.getMessage());
+		} catch (java.sql.SQLException e) {
+			showAlert("Dzēšanas kļūda", e.getMessage());
 		}
 	}
 
