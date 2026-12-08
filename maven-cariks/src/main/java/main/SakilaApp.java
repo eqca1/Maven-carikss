@@ -106,13 +106,14 @@ public class SakilaApp extends Application {
 				new Label("Filtrs"), filterColumn, filterText,
 				new Label("Kārtot"), sortColumn, sortDirection,
 				new Label("Limits"), limitField, btnSelect);
-
-		topBox.setPadding(new Insets(10));
+	
+		topBox.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+		topBox.setPadding(new Insets(15));
 		
 		HBox bottomBox = 
 				new HBox(10, btnInsert, btnUpdate, btnDelete);
 		
-		VBox root = new VBox(10, topBox, table, bottomBox); 
+		VBox root = new VBox(15, topBox, table, bottomBox); 
 		stage.setScene(new Scene(root, 1200, 600));
 		stage.setTitle("Sakila app!~");
 		stage.getIcons().add(
@@ -325,9 +326,10 @@ public class SakilaApp extends Application {
 		
 		try {
 			int deleted = DeleteOperation.deleteRecord(con, tableName, key, id);
-			showAlert("Informācija", "Ieraksts tika dzēsts !~");
 			if(deleted == 0) {
 				showAlert("Informācija", "Ieraksts vairs nav atrodams !~");
+			}else {
+				showAlert("Informācija", "Ieraksts tika dzēsts !~");
 			}
 			loadData();
 		} catch (java.sql.SQLException e) {
