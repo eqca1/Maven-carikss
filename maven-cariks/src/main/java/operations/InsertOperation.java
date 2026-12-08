@@ -11,15 +11,7 @@ public class InsertOperation {
 	String tableName, List<String> columns, List<String> values)
 	throws SQLException{
 		
-		List<String> cols = new ArrayList<>();
-		List<String> vals = new ArrayList<>();
-		for(int i=0; i<columns.size(); i++) {
-			String v = values.get(i);
-			if(v != null && !v.trim().isEmpty()) {
-				cols.add(columns.get(i));
-				vals.add(v.trim());
-			}
-		}
+
 		StringBuilder sql = 
 		new StringBuilder("INSERT INTO ").append(tableName)
 		.append(" (");
