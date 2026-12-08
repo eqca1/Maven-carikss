@@ -138,8 +138,8 @@ public class SakilaApp extends Application {
 				if(limit <= 0) {
 					throw new NumberFormatException();
 				}
-			}catch (NumberFormatException ex) {
-				showAlert("Ievades kļūda", "Izvēleties filtra kolonnu.");
+			}catch (NumberFormatException e) {
+				showAlert("Ievades kļūda", "Limitam jābūt pozitīvam skaitlim !~");
 				return;
 			}
 		}
@@ -158,8 +158,8 @@ public class SakilaApp extends Application {
 				filterColumn.getItems().setAll(columns);
 				sortColumn.getItems().setAll(columns);
 			}
-		} catch (java.sql.SQLException ex) {
-			showAlert("Kļūda atlasot datus!", ex.getMessage());
+		} catch (java.sql.SQLException e) {
+			showAlert("Kļūda atlasot datus!", e.getMessage());
 		}
 	}
 	
