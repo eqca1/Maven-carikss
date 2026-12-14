@@ -245,7 +245,7 @@ public class SakilaApp extends Application {
 						return;
 					}
 					if(col.equals("amount")) {
-						value.replace(',', '.');
+						value = value.replace(',', '.');
 						
 						if (!value.matches("[0-9]{1,3}(\\.[0-9]{1,2})?")) {
 							showAlert("Ievades kļūda", "Summai jābūt no 0 līdz 999.99 !~");
