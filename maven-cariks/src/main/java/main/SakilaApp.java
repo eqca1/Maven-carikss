@@ -244,6 +244,16 @@ public class SakilaApp extends Application {
 						event.consume();
 						return;
 					}
+					
+					
+					int maxSymb = switch(col) {
+					case "first_name", "last_name" -> 45; //actor
+					case "name" -> 25; //category
+					case "title" -> 255; //film_text
+					default -> 0;
+					};
+					
+					
 					if(col.equals("amount")) {
 						value = value.replace(',', '.');
 						
