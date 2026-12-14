@@ -252,10 +252,24 @@ public class SakilaApp extends Application {
 					case "title" -> 255; //film_text
 					default -> 0;
 					};
+					
 					if(maxSymb > 0 && value.codePointCount(0, value.length()) > maxSymb) {
 						showAlert("Ievades kļūda", "Laukā "+col+" nedrīkst ievadīt vairāk par "+maxSymb+" simboliem!~");
 						event.consume();
 						return;
+					}
+					
+					if(col.endsWith("_id") && !value.isEmpty()) {
+						try {
+							if(Integer.parseInt(value) <= 0 ) {
+								throw new NumberFormatException();
+							}
+						} catch(NumberFormatException e) {
+							showAlert("Ievades kļūda", "Laukā "+col+" jābūt pozitīvs vesels skaitlis!~");
+							event.consume();
+							return;
+						}
+					
 					}
 					
 					
